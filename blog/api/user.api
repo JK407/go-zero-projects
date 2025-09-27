@@ -1,0 +1,420 @@
+syntax = "v1"
+
+info (
+	title:   "博客用户服务API"
+	desc:    "企业级博客系统用户管理服务"
+	author:  "oberlhu"
+	version: "v1.0.0"
+)
+
+// ==================== 通用响应结构 ====================
+type (
+	// 标准API响应结构
+	BaseResponse {
+		Code    int    `json:"code"` // 响应码：200成功，其他为错误码
+		Message string `json:"message"` // 响应消息
+		TraceId string `json:"traceId,optional"` // 链路追踪ID
+	}
+	// 分页请求参数
+	PageRequest {
+		Page     int `json:"page,default=1"` // 页码，从1开始
+		PageSize int `json:"pageSize,default=10"` // 每页数量，默认10，最大100
+	}
+	// 分页响应结构
+	PageResponse {
+		Total    int64 `json:"total"` // 总记录数
+		Page     int   `json:"page"` // 当前页码
+		PageSize int   `json:"pageSize"` // 每页数量
+		Pages    int   `json:"pages"` // 总页数
+	}
+)
+
+// ==================== 用户认证相关 ====================
+type (
+	// 用户注册请求
+	RegisterReq {
+		Username    string `json:"username" validate:"required,min=3,max=20"` // 用户名
+		Email       string `json:"email" validate:"required,email"` // 邮箱
+		Password    string `json:"password" validate:"required,min=8,max=32"` // 密码
+		ConfirmPass string `json:"confirmPassword" validate:"required"` // 确认密码
+		Nickname    string `json:"nickname,optional" validate:"max=50"` // 昵称
+		CaptchaId   string `json:"captchaId" validate:"required"` // 验证码ID
+		CaptchaCode string `json:"captchaCode" validate:"required"` // 验证码
+	}
+	RegisterResp {
+		BaseResponse
+		Data RegisterData `json:"data,optional"`
+	}
+	RegisterData {
+		UserId int64  `json:"userId"` // 用户ID
+		Email  string `json:"email"` // 注册邮箱
+	}
+	// 用户登录请求
+	LoginReq {
+		Account     string `json:"account" validate:"required"` // 账号（用户名或邮箱）
+		Password    string `json:"password" validate:"required"` // 密码
+		CaptchaId   string `json:"captchaId,optional"` // 验证码ID（多次失败后需要）
+		CaptchaCode string `json:"captchaCode,optional"` // 验证码
+		RememberMe  bool   `json:"rememberMe,optional"` // 记住我
+		ClientInfo  string `json:"clientInfo,optional"` // 客户端信息
+	}
+	LoginResp {
+		BaseResponse
+		Data LoginData `json:"data,optional"`
+	}
+	LoginData {
+		UserId       int64  `json:"userId"` // 用户ID
+		Username     string `json:"username"` // 用户名
+		Nickname     string `json:"nickname"` // 昵称
+		Avatar       string `json:"avatar"` // 头像URL
+		AccessToken  string `json:"accessToken"` // 访问令牌
+		RefreshToken string `json:"refreshToken"` // 刷新令牌
+		ExpiresIn    int64  `json:"expiresIn"` // 过期时间（秒）
+		TokenType    string `json:"tokenType"` // 令牌类型
+	}
+	// 刷新令牌请求
+	RefreshTokenReq {
+		RefreshToken string `json:"refreshToken" validate:"required"` // 刷新令牌
+	}
+	RefreshTokenResp {
+		BaseResponse
+		Data RefreshTokenData `json:"data,optional"`
+	}
+	RefreshTokenData {
+		AccessToken  string `json:"accessToken"` // 新的访问令牌
+		RefreshToken string `json:"refreshToken"` // 新的刷新令牌
+		ExpiresIn    int64  `json:"expiresIn"` // 过期时间（秒）
+	}
+	// 登出请求
+	LogoutReq {
+		RefreshToken string `json:"refreshToken,optional"` // 刷新令牌
+	}
+	LogoutResp {
+		BaseResponse
+	}
+)
+
+// ==================== 用户信息管理 ====================
+type (
+	// 获取用户信息请求
+	GetUserInfoReq {
+		UserId int64 `path:"userId,optional"` // 用户ID，不传则获取当前用户信息
+	}
+	GetUserInfoResp {
+		BaseResponse
+		Data UserInfo `json:"data,optional"`
+	}
+	UserInfo {
+		UserId      int64  `json:"userId"` // 用户ID
+		Username    string `json:"username"` // 用户名
+		Nickname    string `json:"nickname"` // 昵称
+		Email       string `json:"email"` // 邮箱
+		Avatar      string `json:"avatar"` // 头像URL
+		Bio         string `json:"bio"` // 个人简介
+		Gender      int    `json:"gender"` // 性别：0未知，1男，2女
+		Birthday    string `json:"birthday,optional"` // 生日
+		Location    string `json:"location,optional"` // 所在地
+		Website     string `json:"website,optional"` // 个人网站
+		Status      int    `json:"status"` // 状态：1正常，2禁用，3注销
+		Role        string `json:"role"` // 角色：user普通用户，admin管理员，editor编辑
+		Level       int    `json:"level"` // 用户等级
+		Points      int64  `json:"points"` // 积分
+		FollowCount int64  `json:"followCount"` // 关注数
+		FansCount   int64  `json:"fansCount"` // 粉丝数
+		PostCount   int64  `json:"postCount"` // 文章数
+		CreatedAt   string `json:"createdAt"` // 注册时间
+		UpdatedAt   string `json:"updatedAt"` // 更新时间
+		LastLoginAt string `json:"lastLoginAt,optional"` // 最后登录时间
+	}
+	// 更新用户信息请求
+	UpdateUserInfoReq {
+		Nickname string `json:"nickname,optional" validate:"max=50"` // 昵称
+		Bio      string `json:"bio,optional" validate:"max=200"` // 个人简介
+		Gender   int    `json:"gender,optional" validate:"min=0,max=2"` // 性别
+		Birthday string `json:"birthday,optional"` // 生日
+		Location string `json:"location,optional" validate:"max=100"` // 所在地
+		Website  string `json:"website,optional" validate:"url"` // 个人网站
+	}
+	UpdateUserInfoResp {
+		BaseResponse
+	}
+	// 修改密码请求
+	ChangePasswordReq {
+		OldPassword string `json:"oldPassword" validate:"required"` // 原密码
+		NewPassword string `json:"newPassword" validate:"required,min=8,max=32"` // 新密码
+	}
+	ChangePasswordResp {
+		BaseResponse
+	}
+	// 上传头像请求
+	UploadAvatarReq {
+		Avatar string `json:"avatar" validate:"required"` // Base64编码的图片或图片URL
+	}
+	UploadAvatarResp {
+		BaseResponse
+		Data UploadAvatarData `json:"data,optional"`
+	}
+	UploadAvatarData {
+		AvatarUrl string `json:"avatarUrl"` // 头像URL
+	}
+)
+
+// ==================== 用户关系管理 ====================
+type (
+	// 关注用户请求
+	FollowUserReq {
+		TargetUserId int64 `json:"targetUserId" validate:"required"` // 目标用户ID
+	}
+	FollowUserResp {
+		BaseResponse
+	}
+	// 取消关注请求
+	UnfollowUserReq {
+		TargetUserId int64 `json:"targetUserId" validate:"required"` // 目标用户ID
+	}
+	UnfollowUserResp {
+		BaseResponse
+	}
+	// 获取关注列表请求
+	GetFollowListReq {
+		UserId int64 `path:"userId,optional"` // 用户ID，不传则获取当前用户
+		PageRequest
+	}
+	GetFollowListResp {
+		BaseResponse
+		Data FollowListData `json:"data,optional"`
+	}
+	FollowListData {
+		PageResponse
+		List []UserFollowInfo `json:"list"` // 关注列表
+	}
+	UserFollowInfo {
+		UserId     int64  `json:"userId"` // 用户ID
+		Username   string `json:"username"` // 用户名
+		Nickname   string `json:"nickname"` // 昵称
+		Avatar     string `json:"avatar"` // 头像
+		Bio        string `json:"bio"` // 简介
+		IsFollowed bool   `json:"isFollowed"` // 是否已关注
+		FollowedAt string `json:"followedAt"` // 关注时间
+	}
+	// 获取粉丝列表请求
+	GetFansListReq {
+		UserId int64 `path:"userId,optional"` // 用户ID，不传则获取当前用户
+		PageRequest
+	}
+	GetFansListResp {
+		BaseResponse
+		Data FansListData `json:"data,optional"`
+	}
+	FansListData {
+		PageResponse
+		List []UserFollowInfo `json:"list"` // 粉丝列表
+	}
+)
+
+// ==================== 用户设置管理 ====================
+type (
+	// 获取用户设置请求
+	GetUserSettingsReq  {}
+	GetUserSettingsResp {
+		BaseResponse
+		Data UserSettings `json:"data,optional"`
+	}
+	UserSettings {
+		Privacy      PrivacySettings      `json:"privacy"` // 隐私设置
+		Notification NotificationSettings `json:"notification"` // 通知设置
+		Security     SecuritySettings     `json:"security"` // 安全设置
+	}
+	PrivacySettings {
+		ProfileVisible bool `json:"profileVisible"` // 个人资料是否公开
+		EmailVisible   bool `json:"emailVisible"` // 邮箱是否公开
+		FollowVisible  bool `json:"followVisible"` // 关注列表是否公开
+	}
+	NotificationSettings {
+		EmailNotify   bool `json:"emailNotify"` // 邮件通知
+		CommentNotify bool `json:"commentNotify"` // 评论通知
+		LikeNotify    bool `json:"likeNotify"` // 点赞通知
+		FollowNotify  bool `json:"followNotify"` // 关注通知
+		SystemNotify  bool `json:"systemNotify"` // 系统通知
+	}
+	SecuritySettings {
+		TwoFactorAuth bool `json:"twoFactorAuth"` // 双因子认证
+		LoginAlert    bool `json:"loginAlert"` // 登录提醒
+	}
+	// 更新用户设置请求
+	UpdateUserSettingsReq {
+		Privacy      PrivacySettings      `json:"privacy,optional"` // 隐私设置
+		Notification NotificationSettings `json:"notification,optional"` // 通知设置
+		Security     SecuritySettings     `json:"security,optional"` // 安全设置
+	}
+	UpdateUserSettingsResp {
+		BaseResponse
+	}
+)
+
+// ==================== 管理员功能 ====================
+type (
+	// 获取用户列表请求（管理员）
+	GetUserListReq {
+		PageRequest
+		Keyword  string `form:"keyword,optional"` // 搜索关键词
+		Status   int    `form:"status,optional"` // 用户状态
+		Role     string `form:"role,optional"` // 用户角色
+		SortBy   string `form:"sortBy,optional"` // 排序字段
+		SortDesc bool   `form:"sortDesc,optional"` // 是否降序
+	}
+	GetUserListResp {
+		BaseResponse
+		Data UserListData `json:"data,optional"`
+	}
+	UserListData {
+		PageResponse
+		List []UserListItem `json:"list"` // 用户列表
+	}
+	UserListItem {
+		UserId      int64  `json:"userId"` // 用户ID
+		Username    string `json:"username"` // 用户名
+		Nickname    string `json:"nickname"` // 昵称
+		Email       string `json:"email"` // 邮箱
+		Avatar      string `json:"avatar"` // 头像
+		Status      int    `json:"status"` // 状态
+		Role        string `json:"role"` // 角色
+		PostCount   int64  `json:"postCount"` // 文章数
+		CreatedAt   string `json:"createdAt"` // 注册时间
+		LastLoginAt string `json:"lastLoginAt"` // 最后登录时间
+	}
+	// 更新用户状态请求（管理员）
+	UpdateUserStatusReq {
+		UserId int64  `json:"userId" validate:"required"` // 用户ID
+		Status int    `json:"status" validate:"required"` // 状态
+		Reason string `json:"reason,optional"` // 操作原因
+	}
+	UpdateUserStatusResp {
+		BaseResponse
+	}
+	// 更新用户角色请求（管理员）
+	UpdateUserRoleReq {
+		UserId int64  `json:"userId" validate:"required"` // 用户ID
+		Role   string `json:"role" validate:"required"` // 角色
+		Reason string `json:"reason,optional"` // 操作原因
+	}
+	UpdateUserRoleResp {
+		BaseResponse
+	}
+)
+
+// ==================== 验证码相关 ====================
+type (
+	// 获取验证码请求
+	GetCaptchaReq  {}
+	GetCaptchaResp {
+		BaseResponse
+		Data CaptchaData `json:"data,optional"`
+	}
+	CaptchaData {
+		CaptchaId  string `json:"captchaId"` // 验证码ID
+		CaptchaImg string `json:"captchaImg"` // 验证码图片（Base64）
+	}
+)
+
+// ==================== 服务定义 ====================
+// 公开接口（无需认证）
+@server (
+	group:  auth
+	prefix: /api/v1
+)
+service user {
+	// 用户注册
+	@handler register
+	post /auth/register (RegisterReq) returns (RegisterResp)
+
+	// 用户登录
+	@handler login
+	post /auth/login (LoginReq) returns (LoginResp)
+
+	// 刷新令牌
+	@handler refreshToken
+	post /auth/refresh (RefreshTokenReq) returns (RefreshTokenResp)
+
+	// 获取验证码
+	@handler getCaptcha
+	get /auth/captcha (GetCaptchaReq) returns (GetCaptchaResp)
+}
+
+// 需要认证的用户接口
+@server (
+	jwt:    Auth
+	group:  user
+	prefix: /api/v1
+)
+service user {
+	// 用户登出
+	@handler logout
+	post /auth/logout (LogoutReq) returns (LogoutResp)
+
+	// 获取用户信息
+	@handler getUserInfo
+	get /user/info/:userId (GetUserInfoReq) returns (GetUserInfoResp)
+
+	// 获取当前用户信息
+	@handler getCurrentUserInfo
+	get /user/profile (GetUserInfoReq) returns (GetUserInfoResp)
+
+	// 更新用户信息
+	@handler updateUserInfo
+	put /user/profile (UpdateUserInfoReq) returns (UpdateUserInfoResp)
+
+	// 修改密码
+	@handler changePassword
+	put /user/password (ChangePasswordReq) returns (ChangePasswordResp)
+
+	// 上传头像
+	@handler uploadAvatar
+	post /user/avatar (UploadAvatarReq) returns (UploadAvatarResp)
+
+	// 关注用户
+	@handler followUser
+	post /user/follow (FollowUserReq) returns (FollowUserResp)
+
+	// 取消关注
+	@handler unfollowUser
+	delete /user/follow (UnfollowUserReq) returns (UnfollowUserResp)
+
+	// 获取关注列表
+	@handler getFollowList
+	get /user/:userId/following (GetFollowListReq) returns (GetFollowListResp)
+
+	// 获取粉丝列表
+	@handler getFansList
+	get /user/:userId/followers (GetFansListReq) returns (GetFansListResp)
+
+	// 获取用户设置
+	@handler getUserSettings
+	get /user/settings (GetUserSettingsReq) returns (GetUserSettingsResp)
+
+	// 更新用户设置
+	@handler updateUserSettings
+	put /user/settings (UpdateUserSettingsReq) returns (UpdateUserSettingsResp)
+}
+
+// 管理员接口
+@server (
+	jwt:        Auth
+	middleware: AdminAuth
+	group:      admin
+	prefix:     /api/v1/admin
+)
+service user {
+	// 获取用户列表
+	@handler getUserList
+	get /users (GetUserListReq) returns (GetUserListResp)
+
+	// 更新用户状态
+	@handler updateUserStatus
+	put /user/status (UpdateUserStatusReq) returns (UpdateUserStatusResp)
+
+	// 更新用户角色
+	@handler updateUserRole
+	put /user/role (UpdateUserRoleReq) returns (UpdateUserRoleResp)
+}
+
