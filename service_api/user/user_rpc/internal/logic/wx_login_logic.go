@@ -4,7 +4,7 @@ import (
 	"context"
 
 	"user_rpc/internal/svc"
-	"user_rpc/user_rpc"
+	"user_rpc/user"
 
 	"github.com/zeromicro/go-zero/core/logx"
 )
@@ -23,8 +23,8 @@ func NewWxLoginLogic(ctx context.Context, svcCtx *svc.ServiceContext) *WxLoginLo
 	}
 }
 
-func (l *WxLoginLogic) WxLogin(in *user_rpc.WxLoginReq) (*user_rpc.WxLoginResp, error) {
+func (l *WxLoginLogic) WxLogin(in *user.WxLoginReq) (*user.WxLoginResp, error) {
 	// todo: add your logic here and delete this line
 
-	return &user_rpc.WxLoginResp{}, nil
+	return &user.WxLoginResp{}, nil
 }

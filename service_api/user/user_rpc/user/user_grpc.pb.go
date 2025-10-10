@@ -4,7 +4,7 @@
 // - protoc             v6.31.1
 // source: user.proto
 
-package user_rpc
+package user
 
 import (
 	context "context"
@@ -19,101 +19,101 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	UserRpc_WxLogin_FullMethodName = "/user_rpc.user_rpc/WxLogin"
+	User_WxLogin_FullMethodName = "/user.User/WxLogin"
 )
 
-// UserRpcClient is the client API for UserRpc service.
+// UserClient is the client API for User service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
-type UserRpcClient interface {
+type UserClient interface {
 	WxLogin(ctx context.Context, in *WxLoginReq, opts ...grpc.CallOption) (*WxLoginResp, error)
 }
 
-type userRpcClient struct {
+type userClient struct {
 	cc grpc.ClientConnInterface
 }
 
-func NewUserRpcClient(cc grpc.ClientConnInterface) UserRpcClient {
-	return &userRpcClient{cc}
+func NewUserClient(cc grpc.ClientConnInterface) UserClient {
+	return &userClient{cc}
 }
 
-func (c *userRpcClient) WxLogin(ctx context.Context, in *WxLoginReq, opts ...grpc.CallOption) (*WxLoginResp, error) {
+func (c *userClient) WxLogin(ctx context.Context, in *WxLoginReq, opts ...grpc.CallOption) (*WxLoginResp, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(WxLoginResp)
-	err := c.cc.Invoke(ctx, UserRpc_WxLogin_FullMethodName, in, out, cOpts...)
+	err := c.cc.Invoke(ctx, User_WxLogin_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-// UserRpcServer is the server API for UserRpc service.
-// All implementations must embed UnimplementedUserRpcServer
+// UserServer is the server API for User service.
+// All implementations must embed UnimplementedUserServer
 // for forward compatibility.
-type UserRpcServer interface {
+type UserServer interface {
 	WxLogin(context.Context, *WxLoginReq) (*WxLoginResp, error)
-	mustEmbedUnimplementedUserRpcServer()
+	mustEmbedUnimplementedUserServer()
 }
 
-// UnimplementedUserRpcServer must be embedded to have
+// UnimplementedUserServer must be embedded to have
 // forward compatible implementations.
 //
 // NOTE: this should be embedded by value instead of pointer to avoid a nil
 // pointer dereference when methods are called.
-type UnimplementedUserRpcServer struct{}
+type UnimplementedUserServer struct{}
 
-func (UnimplementedUserRpcServer) WxLogin(context.Context, *WxLoginReq) (*WxLoginResp, error) {
+func (UnimplementedUserServer) WxLogin(context.Context, *WxLoginReq) (*WxLoginResp, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method WxLogin not implemented")
 }
-func (UnimplementedUserRpcServer) mustEmbedUnimplementedUserRpcServer() {}
-func (UnimplementedUserRpcServer) testEmbeddedByValue()                 {}
+func (UnimplementedUserServer) mustEmbedUnimplementedUserServer() {}
+func (UnimplementedUserServer) testEmbeddedByValue()              {}
 
-// UnsafeUserRpcServer may be embedded to opt out of forward compatibility for this service.
-// Use of this interface is not recommended, as added methods to UserRpcServer will
+// UnsafeUserServer may be embedded to opt out of forward compatibility for this service.
+// Use of this interface is not recommended, as added methods to UserServer will
 // result in compilation errors.
-type UnsafeUserRpcServer interface {
-	mustEmbedUnimplementedUserRpcServer()
+type UnsafeUserServer interface {
+	mustEmbedUnimplementedUserServer()
 }
 
-func RegisterUserRpcServer(s grpc.ServiceRegistrar, srv UserRpcServer) {
-	// If the following call pancis, it indicates UnimplementedUserRpcServer was
+func RegisterUserServer(s grpc.ServiceRegistrar, srv UserServer) {
+	// If the following call pancis, it indicates UnimplementedUserServer was
 	// embedded by pointer and is nil.  This will cause panics if an
 	// unimplemented method is ever invoked, so we test this at initialization
 	// time to prevent it from happening at runtime later due to I/O.
 	if t, ok := srv.(interface{ testEmbeddedByValue() }); ok {
 		t.testEmbeddedByValue()
 	}
-	s.RegisterService(&UserRpc_ServiceDesc, srv)
+	s.RegisterService(&User_ServiceDesc, srv)
 }
 
-func _UserRpc_WxLogin_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _User_WxLogin_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(WxLoginReq)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(UserRpcServer).WxLogin(ctx, in)
+		return srv.(UserServer).WxLogin(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: UserRpc_WxLogin_FullMethodName,
+		FullMethod: User_WxLogin_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(UserRpcServer).WxLogin(ctx, req.(*WxLoginReq))
+		return srv.(UserServer).WxLogin(ctx, req.(*WxLoginReq))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-// UserRpc_ServiceDesc is the grpc.ServiceDesc for UserRpc service.
+// User_ServiceDesc is the grpc.ServiceDesc for User service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
-var UserRpc_ServiceDesc = grpc.ServiceDesc{
-	ServiceName: "user_rpc.user_rpc",
-	HandlerType: (*UserRpcServer)(nil),
+var User_ServiceDesc = grpc.ServiceDesc{
+	ServiceName: "user.User",
+	HandlerType: (*UserServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{
 			MethodName: "WxLogin",
-			Handler:    _UserRpc_WxLogin_Handler,
+			Handler:    _User_WxLogin_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

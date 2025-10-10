@@ -4,7 +4,7 @@
 // 	protoc        v6.31.1
 // source: user.proto
 
-package user_rpc
+package user
 
 import (
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
@@ -242,7 +242,7 @@ var File_user_proto protoreflect.FileDescriptor
 const file_user_proto_rawDesc = "" +
 	"\n" +
 	"\n" +
-	"user.proto\x12\buser_rpc\"4\n" +
+	"user.proto\x12\x04user\"4\n" +
 	"\fBaseResponse\x12\x12\n" +
 	"\x04code\x18\x01 \x01(\x05R\x04code\x12\x10\n" +
 	"\x03msg\x18\x02 \x01(\tR\x03msg\" \n" +
@@ -253,13 +253,12 @@ const file_user_proto_rawDesc = "" +
 	"\x05token\x18\x01 \x01(\tR\x05token\x12\x17\n" +
 	"\aopen_id\x18\x02 \x01(\tR\x06openId\x12\x17\n" +
 	"\auser_id\x18\x03 \x01(\tR\x06userId\x12\x15\n" +
-	"\x06is_new\x18\x04 \x01(\bR\x05isNew\"d\n" +
-	"\vWxLoginResp\x12*\n" +
-	"\x04base\x18\x01 \x02(\v2\x16.user_rpc.BaseResponseR\x04base\x12)\n" +
-	"\x04data\x18\x02 \x01(\v2\x15.user_rpc.WxLoginDataR\x04data2B\n" +
-	"\buser_rpc\x126\n" +
-	"\aWxLogin\x12\x14.user_rpc.WxLoginReq\x1a\x15.user_rpc.WxLoginRespB\fZ\n" +
-	"./user_rpc"
+	"\x06is_new\x18\x04 \x01(\bR\x05isNew\"\\\n" +
+	"\vWxLoginResp\x12&\n" +
+	"\x04base\x18\x01 \x02(\v2\x12.user.BaseResponseR\x04base\x12%\n" +
+	"\x04data\x18\x02 \x01(\v2\x11.user.WxLoginDataR\x04data26\n" +
+	"\x04User\x12.\n" +
+	"\aWxLogin\x12\x10.user.WxLoginReq\x1a\x11.user.WxLoginRespB\bZ\x06./user"
 
 var (
 	file_user_proto_rawDescOnce sync.Once
@@ -275,16 +274,16 @@ func file_user_proto_rawDescGZIP() []byte {
 
 var file_user_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
 var file_user_proto_goTypes = []any{
-	(*BaseResponse)(nil), // 0: user_rpc.BaseResponse
-	(*WxLoginReq)(nil),   // 1: user_rpc.WxLoginReq
-	(*WxLoginData)(nil),  // 2: user_rpc.WxLoginData
-	(*WxLoginResp)(nil),  // 3: user_rpc.WxLoginResp
+	(*BaseResponse)(nil), // 0: user.BaseResponse
+	(*WxLoginReq)(nil),   // 1: user.WxLoginReq
+	(*WxLoginData)(nil),  // 2: user.WxLoginData
+	(*WxLoginResp)(nil),  // 3: user.WxLoginResp
 }
 var file_user_proto_depIdxs = []int32{
-	0, // 0: user_rpc.WxLoginResp.base:type_name -> user_rpc.BaseResponse
-	2, // 1: user_rpc.WxLoginResp.data:type_name -> user_rpc.WxLoginData
-	1, // 2: user_rpc.user_rpc.WxLogin:input_type -> user_rpc.WxLoginReq
-	3, // 3: user_rpc.user_rpc.WxLogin:output_type -> user_rpc.WxLoginResp
+	0, // 0: user.WxLoginResp.base:type_name -> user.BaseResponse
+	2, // 1: user.WxLoginResp.data:type_name -> user.WxLoginData
+	1, // 2: user.User.WxLogin:input_type -> user.WxLoginReq
+	3, // 3: user.User.WxLogin:output_type -> user.WxLoginResp
 	3, // [3:4] is the sub-list for method output_type
 	2, // [2:3] is the sub-list for method input_type
 	2, // [2:2] is the sub-list for extension type_name

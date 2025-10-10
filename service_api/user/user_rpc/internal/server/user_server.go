@@ -9,21 +9,21 @@ import (
 
 	"user_rpc/internal/logic"
 	"user_rpc/internal/svc"
-	"user_rpc/user_rpc"
+	"user_rpc/user"
 )
 
-type UserRpcServer struct {
+type UserServer struct {
 	svcCtx *svc.ServiceContext
-	user_rpc.UnimplementedUserRpcServer
+	user.UnimplementedUserServer
 }
 
-func NewUserRpcServer(svcCtx *svc.ServiceContext) *UserRpcServer {
-	return &UserRpcServer{
+func NewUserServer(svcCtx *svc.ServiceContext) *UserServer {
+	return &UserServer{
 		svcCtx: svcCtx,
 	}
 }
 
-func (s *UserRpcServer) WxLogin(ctx context.Context, in *user_rpc.WxLoginReq) (*user_rpc.WxLoginResp, error) {
+func (s *UserServer) WxLogin(ctx context.Context, in *user.WxLoginReq) (*user.WxLoginResp, error) {
 	l := logic.NewWxLoginLogic(ctx, s.svcCtx)
 	return l.WxLogin(in)
 }

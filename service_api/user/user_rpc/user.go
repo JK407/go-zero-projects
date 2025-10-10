@@ -7,7 +7,7 @@ import (
 	"user_rpc/internal/config"
 	"user_rpc/internal/server"
 	"user_rpc/internal/svc"
-	"user_rpc/user_rpc"
+	"user_rpc/user"
 
 	"github.com/zeromicro/go-zero/core/conf"
 	"github.com/zeromicro/go-zero/core/service"
@@ -26,7 +26,7 @@ func main() {
 	ctx := svc.NewServiceContext(c)
 
 	s := zrpc.MustNewServer(c.RpcServerConf, func(grpcServer *grpc.Server) {
-		user_rpc.RegisterUserRpcServer(grpcServer, server.NewUserRpcServer(ctx))
+		user.RegisterUserServer(grpcServer, server.NewUserServer(ctx))
 
 		if c.Mode == service.DevMode || c.Mode == service.TestMode {
 			reflection.Register(grpcServer)
