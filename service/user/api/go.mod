@@ -1,4 +1,4 @@
-module user_api
+module api
 
 go 1.24.3
 

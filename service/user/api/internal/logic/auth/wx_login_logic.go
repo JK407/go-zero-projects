@@ -3,8 +3,8 @@ package auth
 import (
 	"context"
 
-	"user_api/internal/svc"
-	"user_api/internal/types"
+	"api/internal/svc"
+	"api/internal/types"
 
 	"github.com/zeromicro/go-zero/core/logx"
 )
