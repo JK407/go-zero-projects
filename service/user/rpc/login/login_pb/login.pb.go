@@ -187,7 +187,7 @@ func (x *WxLoginData) GetIsNew() bool {
 
 type WxLoginResp struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Base          *BaseResponse          `protobuf:"bytes,1,req,name=base" json:"base,omitempty"`
+	Base          *BaseResponse          `protobuf:"bytes,1,opt,name=base" json:"base,omitempty"`
 	Data          *WxLoginData           `protobuf:"bytes,2,opt,name=data" json:"data,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -254,7 +254,7 @@ const file_login_proto_rawDesc = "" +
 	"\auser_id\x18\x03 \x01(\x03R\x06userId\x12\x15\n" +
 	"\x06is_new\x18\x04 \x01(\bR\x05isNew\"^\n" +
 	"\vWxLoginResp\x12'\n" +
-	"\x04base\x18\x01 \x02(\v2\x13.login.BaseResponseR\x04base\x12&\n" +
+	"\x04base\x18\x01 \x01(\v2\x13.login.BaseResponseR\x04base\x12&\n" +
 	"\x04data\x18\x02 \x01(\v2\x12.login.WxLoginDataR\x04data2;\n" +
 	"\aLoginer\x120\n" +
 	"\aWxLogin\x12\x11.login.WxLoginReq\x1a\x12.login.WxLoginRespB\fZ\n" +

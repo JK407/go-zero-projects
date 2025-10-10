@@ -21,7 +21,7 @@ message WxLoginData {
 }
 
 message WxLoginResp {
-    required BaseResponse base = 1;
+    optional BaseResponse base = 1;
     optional WxLoginData data = 2;
 }
 
