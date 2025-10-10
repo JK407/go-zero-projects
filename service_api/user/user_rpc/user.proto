@@ -1,0 +1,31 @@
+syntax = "proto2";
+
+package user_rpc;
+
+option go_package = "./user_rpc";
+
+message BaseResponse {
+    optional int32 code = 1;
+    optional string msg = 2;
+}
+
+message WxLoginReq {
+    required string code = 1;
+}
+
+message WxLoginData {
+    optional string token = 1;
+    optional string open_id = 2;
+    optional string user_id = 3;
+    optional bool is_new = 4;
+}
+
+message WxLoginResp {
+    required BaseResponse base = 1;
+    optional WxLoginData data = 2;
+}
+
+
+service user_rpc {
+    rpc WxLogin(WxLoginReq) returns (WxLoginResp);
+}

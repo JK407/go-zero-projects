@@ -1,0 +1,45 @@
+syntax = "v1"
+
+info (
+	title:   "服务API"
+	desc:    "service"
+	author:  "oberlhu"
+	version: "v1.0.0"
+)
+
+type (
+	// 标准API响应结构
+	BaseResponse {
+		Code    int    `json:"code"` // 响应码
+		Message string `json:"message"` // 响应消息
+	}
+)
+
+type (
+	// 微信登录请求
+	WxLoginReq {
+		Code string `json:"code" validate:"required"` // 微信授权码
+	}
+	// 微信登录数据
+	WxLoginData {
+		Token  string `json:"token"` // JWT token
+		OpenId string `json:"open_id"` // 微信OpenId
+		UserId int64  `json:"user_id"` // 用户ID
+		IsNew  bool   `json:"is_new"` // 是否新用户
+	}
+	// 微信登录响应
+	WxLoginResp {
+		Base BaseResponse `json:"base"`
+		Data WxLoginData  `json:"data,omitempty"`
+	}
+)
+
+@server (
+	group:  auth
+	prefix: /api/wx
+)
+service user-api {
+	@handler WxLoginHandler
+	post /login (WxLoginReq) returns (WxLoginResp)
+}
+
