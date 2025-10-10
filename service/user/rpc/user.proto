@@ -2,7 +2,7 @@ syntax = "proto2";
 
 package user;
 
-option go_package = "./user";
+option go_package = "./wx";
 
 message BaseResponse {
     optional int32 code = 1;
@@ -26,6 +26,6 @@ message WxLoginResp {
 }
 
 
-service User {
+service UserWxLogin {
     rpc WxLogin(WxLoginReq) returns (WxLoginResp);
 }
