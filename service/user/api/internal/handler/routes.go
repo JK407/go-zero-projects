@@ -6,8 +6,8 @@ package handler
 import (
 	"net/http"
 
-	auth "api/internal/handler/auth"
-	"api/internal/svc"
+	auth "demo_service/user/api/internal/handler/auth"
+	"demo_service/user/api/internal/svc"
 
 	"github.com/zeromicro/go-zero/rest"
 )

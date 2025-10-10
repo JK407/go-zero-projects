@@ -3,11 +3,12 @@ package auth
 import (
 	"net/http"
 	"encoding/json"
-	"api/internal/logic/auth"
-	"api/internal/svc"
-	"api/internal/types"
+
+	"demo_service/user/api/internal/logic/auth"
+	"demo_service/user/api/internal/svc"
+	"demo_service/user/api/internal/types"
 	"github.com/zeromicro/go-zero/rest/httpx"
-	"api/internal/utils/validator"
+	"demo_service/user/api/internal/utils/validator"
 )
 
 func WxLoginHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {

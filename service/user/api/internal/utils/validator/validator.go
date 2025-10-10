@@ -29,7 +29,7 @@ func ValidateStruct(obj interface{}) error {
 		}
 
 		if len(errors) > 0 {
-			return fmt.Errorf("%s", strings.Join(errors, ", "))
+			return fmt.Errorf(strings.Join(errors, ", "))
 		}
 	}
 	return nil

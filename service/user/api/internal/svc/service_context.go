@@ -1,7 +1,7 @@
 package svc
 
 import (
-	"api/internal/config"
+	"demo_service/user/api/internal/config"
 )
 
 type ServiceContext struct {

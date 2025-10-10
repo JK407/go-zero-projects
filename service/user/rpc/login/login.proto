@@ -26,6 +26,6 @@ message WxLoginResp {
 }
 
 
-service Login {
+service Loginer {
     rpc WxLogin(WxLoginReq) returns (WxLoginResp);
 }
