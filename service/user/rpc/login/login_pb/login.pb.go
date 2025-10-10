@@ -121,7 +121,7 @@ type WxLoginData struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Token         *string                `protobuf:"bytes,1,opt,name=token" json:"token,omitempty"`
 	OpenId        *string                `protobuf:"bytes,2,opt,name=open_id,json=openId" json:"open_id,omitempty"`
-	UserId        *string                `protobuf:"bytes,3,opt,name=user_id,json=userId" json:"user_id,omitempty"`
+	UserId        *int64                 `protobuf:"varint,3,opt,name=user_id,json=userId" json:"user_id,omitempty"`
 	IsNew         *bool                  `protobuf:"varint,4,opt,name=is_new,json=isNew" json:"is_new,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -171,11 +171,11 @@ func (x *WxLoginData) GetOpenId() string {
 	return ""
 }
 
-func (x *WxLoginData) GetUserId() string {
+func (x *WxLoginData) GetUserId() int64 {
 	if x != nil && x.UserId != nil {
 		return *x.UserId
 	}
-	return ""
+	return 0
 }
 
 func (x *WxLoginData) GetIsNew() bool {
@@ -251,7 +251,7 @@ const file_login_proto_rawDesc = "" +
 	"\vWxLoginData\x12\x14\n" +
 	"\x05token\x18\x01 \x01(\tR\x05token\x12\x17\n" +
 	"\aopen_id\x18\x02 \x01(\tR\x06openId\x12\x17\n" +
-	"\auser_id\x18\x03 \x01(\tR\x06userId\x12\x15\n" +
+	"\auser_id\x18\x03 \x01(\x03R\x06userId\x12\x15\n" +
 	"\x06is_new\x18\x04 \x01(\bR\x05isNew\"^\n" +
 	"\vWxLoginResp\x12'\n" +
 	"\x04base\x18\x01 \x02(\v2\x13.login.BaseResponseR\x04base\x12&\n" +
