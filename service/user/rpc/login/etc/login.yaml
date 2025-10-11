@@ -5,6 +5,10 @@ Etcd:
   - 127.0.0.1:2379
   Key: login.rpc
 
+System:
+  Env: debug
+
+# 数据库配置
 Mysql:
   Host: 127.0.0.1
   Port: 3306
@@ -12,6 +16,7 @@ Mysql:
   Password: root
   DBName: demo_service_01
 
+# Redis配置
 UserRedis:
   Host: 127.0.0.1:6379
   Password:

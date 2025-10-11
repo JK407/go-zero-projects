@@ -24,4 +24,7 @@ type Config struct {
 		AccessSecret string
 		AccessExpire int64
 	}
+	System struct {
+		Env string
+	}
 }
