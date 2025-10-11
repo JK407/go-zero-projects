@@ -1,28 +1,28 @@
-syntax = "proto2";
+syntax = "proto3";
 
 package login;
 
 option go_package = "./login_pb";
 
 message BaseResponse {
-    optional int32 code = 1;
-    optional string msg = 2;
+    int32 code = 1;
+    string msg = 2;
 }
 
 message WxLoginReq {
-    required string code = 1;
+    string code = 1;
 }
 
 message WxLoginData {
-    optional string token = 1;
-    optional string open_id = 2;
-    optional int64 user_id = 3;
-    optional bool is_new = 4;
+    string token = 1;
+    string open_id = 2;
+    int64 user_id = 3;
+    bool is_new = 4;
 }
 
 message WxLoginResp {
-    optional BaseResponse base = 1;
-    optional WxLoginData data = 2;
+    BaseResponse base = 1;
+    WxLoginData data = 2;
 }
 
 

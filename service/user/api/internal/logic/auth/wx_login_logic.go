@@ -28,22 +28,31 @@ func (l *WxLoginLogic) WxLogin(req *types.WxLoginReq) (resp *types.WxLoginResp, 
 	// todo: add your logic here and delete this line
 	// 手动代码开始
 	r, err := l.svcCtx.Login.WxLogin(l.ctx, &loginer.WxLoginReq{
-		Code: &req.Code,
+		Code: req.Code,
 	})
 	if err != nil {
+		logx.Error(err)
 		return nil, err
 	}
 
-	return &types.WxLoginResp{
+	rsp := &types.WxLoginResp{
 		Base: types.BaseResponse{
-			Code: int(*r.Base.Code),
-			Message:  *r.Base.Msg,
+			Code: int(r.Base.Code),
+			Message:  r.Base.Msg,
 		},
-		Data: types.WxLoginData{
-			Token:  *r.Data.Token,
-			OpenId: *r.Data.OpenId,
-			UserId: *r.Data.UserId,
-			IsNew:  *r.Data.IsNew,
-		},
-	}, nil
+	}
+
+	if r.Base.Code != 0 {
+		logx.Errorf("login failed, return code: %d, message: %s", r.Base.Code, r.Base.Msg)
+		return rsp, nil
+	}
+
+	rsp.Data = types.WxLoginData{
+		Token:  r.Data.Token,
+		OpenId: r.Data.OpenId,
+		UserId: r.Data.UserId,
+		IsNew:  r.Data.IsNew,
+	}
+
+	return rsp, nil
 }

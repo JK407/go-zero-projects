@@ -23,8 +23,8 @@ const (
 
 type BaseResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Code          *int32                 `protobuf:"varint,1,opt,name=code" json:"code,omitempty"`
-	Msg           *string                `protobuf:"bytes,2,opt,name=msg" json:"msg,omitempty"`
+	Code          int32                  `protobuf:"varint,1,opt,name=code,proto3" json:"code,omitempty"`
+	Msg           string                 `protobuf:"bytes,2,opt,name=msg,proto3" json:"msg,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -60,22 +60,22 @@ func (*BaseResponse) Descriptor() ([]byte, []int) {
 }
 
 func (x *BaseResponse) GetCode() int32 {
-	if x != nil && x.Code != nil {
-		return *x.Code
+	if x != nil {
+		return x.Code
 	}
 	return 0
 }
 
 func (x *BaseResponse) GetMsg() string {
-	if x != nil && x.Msg != nil {
-		return *x.Msg
+	if x != nil {
+		return x.Msg
 	}
 	return ""
 }
 
 type WxLoginReq struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Code          *string                `protobuf:"bytes,1,req,name=code" json:"code,omitempty"`
+	Code          string                 `protobuf:"bytes,1,opt,name=code,proto3" json:"code,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -111,18 +111,18 @@ func (*WxLoginReq) Descriptor() ([]byte, []int) {
 }
 
 func (x *WxLoginReq) GetCode() string {
-	if x != nil && x.Code != nil {
-		return *x.Code
+	if x != nil {
+		return x.Code
 	}
 	return ""
 }
 
 type WxLoginData struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Token         *string                `protobuf:"bytes,1,opt,name=token" json:"token,omitempty"`
-	OpenId        *string                `protobuf:"bytes,2,opt,name=open_id,json=openId" json:"open_id,omitempty"`
-	UserId        *int64                 `protobuf:"varint,3,opt,name=user_id,json=userId" json:"user_id,omitempty"`
-	IsNew         *bool                  `protobuf:"varint,4,opt,name=is_new,json=isNew" json:"is_new,omitempty"`
+	Token         string                 `protobuf:"bytes,1,opt,name=token,proto3" json:"token,omitempty"`
+	OpenId        string                 `protobuf:"bytes,2,opt,name=open_id,json=openId,proto3" json:"open_id,omitempty"`
+	UserId        int64                  `protobuf:"varint,3,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	IsNew         bool                   `protobuf:"varint,4,opt,name=is_new,json=isNew,proto3" json:"is_new,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -158,37 +158,37 @@ func (*WxLoginData) Descriptor() ([]byte, []int) {
 }
 
 func (x *WxLoginData) GetToken() string {
-	if x != nil && x.Token != nil {
-		return *x.Token
+	if x != nil {
+		return x.Token
 	}
 	return ""
 }
 
 func (x *WxLoginData) GetOpenId() string {
-	if x != nil && x.OpenId != nil {
-		return *x.OpenId
+	if x != nil {
+		return x.OpenId
 	}
 	return ""
 }
 
 func (x *WxLoginData) GetUserId() int64 {
-	if x != nil && x.UserId != nil {
-		return *x.UserId
+	if x != nil {
+		return x.UserId
 	}
 	return 0
 }
 
 func (x *WxLoginData) GetIsNew() bool {
-	if x != nil && x.IsNew != nil {
-		return *x.IsNew
+	if x != nil {
+		return x.IsNew
 	}
 	return false
 }
 
 type WxLoginResp struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Base          *BaseResponse          `protobuf:"bytes,1,opt,name=base" json:"base,omitempty"`
-	Data          *WxLoginData           `protobuf:"bytes,2,opt,name=data" json:"data,omitempty"`
+	Base          *BaseResponse          `protobuf:"bytes,1,opt,name=base,proto3" json:"base,omitempty"`
+	Data          *WxLoginData           `protobuf:"bytes,2,opt,name=data,proto3" json:"data,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -247,7 +247,7 @@ const file_login_proto_rawDesc = "" +
 	"\x03msg\x18\x02 \x01(\tR\x03msg\" \n" +
 	"\n" +
 	"WxLoginReq\x12\x12\n" +
-	"\x04code\x18\x01 \x02(\tR\x04code\"l\n" +
+	"\x04code\x18\x01 \x01(\tR\x04code\"l\n" +
 	"\vWxLoginData\x12\x14\n" +
 	"\x05token\x18\x01 \x01(\tR\x05token\x12\x17\n" +
 	"\aopen_id\x18\x02 \x01(\tR\x06openId\x12\x17\n" +
@@ -258,7 +258,7 @@ const file_login_proto_rawDesc = "" +
 	"\x04data\x18\x02 \x01(\v2\x12.login.WxLoginDataR\x04data2;\n" +
 	"\aLoginer\x120\n" +
 	"\aWxLogin\x12\x11.login.WxLoginReq\x1a\x12.login.WxLoginRespB\fZ\n" +
-	"./login_pb"
+	"./login_pbb\x06proto3"
 
 var (
 	file_login_proto_rawDescOnce sync.Once

@@ -2,7 +2,6 @@ package logic
 
 import (
 	"context"
-	"fmt"
 
 	"demo_service/user/rpc/login/internal/svc"
 	"demo_service/user/rpc/login/login_pb"
@@ -26,7 +25,11 @@ func NewWxLoginLogic(ctx context.Context, svcCtx *svc.ServiceContext) *WxLoginLo
 
 func (l *WxLoginLogic) WxLogin(in *login_pb.WxLoginReq) (*login_pb.WxLoginResp, error) {
 	// todo: add your logic here and delete this line
-	fmt.Println("start wx login")
 
-	return &login_pb.WxLoginResp{}, nil
+	return &login_pb.WxLoginResp{
+		Base: &login_pb.BaseResponse{
+			Code:    200,
+			Msg: "success",
+		},
+	}, nil
 }
