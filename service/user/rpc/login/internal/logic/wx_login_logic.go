@@ -44,11 +44,10 @@ type WxAuthResponse struct {
 
 func (l *WxLoginLogic) WxLogin(in *login_pb.WxLoginReq) (*login_pb.WxLoginResp, error) {
 	// todo: add your logic here and delete this line
-	rsp := &login_pb.WxLoginResp{
-		Base: &login_pb.BaseResponse{
-			Code:    0,
-			Msg: "success",
-		},
+	var rsp login_pb.WxLoginResp
+	rsp.Base = &login_pb.BaseResponse{
+		Code: 0,
+		Msg: "success",
 	}
 
 	// 1. 使用code向微信服务器换取session_key和openid
@@ -58,7 +57,7 @@ func (l *WxLoginLogic) WxLogin(in *login_pb.WxLoginReq) (*login_pb.WxLoginResp, 
             Code:    500,
             Msg: "微信授权失败",
         }
-        return rsp, nil
+        return &rsp, nil
     }
 
     if wxResp.ErrCode != 0 {
@@ -66,7 +65,7 @@ func (l *WxLoginLogic) WxLogin(in *login_pb.WxLoginReq) (*login_pb.WxLoginResp, 
             Code:    400,
             Msg: wxResp.ErrMsg,
         }
-        return rsp, nil
+        return &rsp, nil
     }
 
     // 2. 检查用户是否存在，不存在则创建
@@ -76,7 +75,7 @@ func (l *WxLoginLogic) WxLogin(in *login_pb.WxLoginReq) (*login_pb.WxLoginResp, 
             Code:    500,
             Msg: "用户处理失败",
         }
-        return rsp, nil
+        return &rsp, nil
     }
 
     // 3. 生成JWT token
@@ -86,7 +85,7 @@ func (l *WxLoginLogic) WxLogin(in *login_pb.WxLoginReq) (*login_pb.WxLoginResp, 
             Code:    500,
             Msg: "Token生成失败",
         }
-        return rsp, nil
+        return &rsp, nil
     }
 
 	rsp.Data = &login_pb.WxLoginData{
@@ -96,7 +95,7 @@ func (l *WxLoginLogic) WxLogin(in *login_pb.WxLoginReq) (*login_pb.WxLoginResp, 
         IsNew:  isNew,
     }
 
-	return rsp, nil
+	return &rsp, nil
 }
 
 
