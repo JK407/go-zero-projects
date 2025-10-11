@@ -50,6 +50,8 @@ func (l *WxLoginLogic) WxLogin(in *login_pb.WxLoginReq) (*login_pb.WxLoginResp, 
 		Msg: "success",
 	}
 
+	logx.Infof("rpc rsp: %+v", &rsp)
+
 	// 1. 使用code向微信服务器换取session_key和openid
     wxResp, err := l.getWxUserInfo(in.Code)
     if err != nil {
@@ -182,39 +184,39 @@ func (l *WxLoginLogic) generateJWTToken(userId int64, openId string) (string, er
 	return tokenString, nil
 }
 
-// 可选：解析JWT token的辅助函数
-func (l *WxLoginLogic) parseJWTToken(tokenString string) (*JwtClaims, error) {
-	secret := l.svcCtx.Config.JwtAuth.AccessSecret
+// // 可选：解析JWT token的辅助函数
+// func (l *WxLoginLogic) parseJWTToken(tokenString string) (*JwtClaims, error) {
+// 	secret := l.svcCtx.Config.JwtAuth.AccessSecret
 	
-	token, err := jwt.ParseWithClaims(tokenString, &JwtClaims{}, func(token *jwt.Token) (interface{}, error) {
-		// 验证签名方法
-		if _, ok := token.Method.(*jwt.SigningMethodHMAC); !ok {
-			return nil, fmt.Errorf("unexpected signing method: %v", token.Header["alg"])
-		}
-		return []byte(secret), nil
-	})
+// 	token, err := jwt.ParseWithClaims(tokenString, &JwtClaims{}, func(token *jwt.Token) (interface{}, error) {
+// 		// 验证签名方法
+// 		if _, ok := token.Method.(*jwt.SigningMethodHMAC); !ok {
+// 			return nil, fmt.Errorf("unexpected signing method: %v", token.Header["alg"])
+// 		}
+// 		return []byte(secret), nil
+// 	})
 
-	if err != nil {
-		return nil, err
-	}
+// 	if err != nil {
+// 		return nil, err
+// 	}
 
-	if claims, ok := token.Claims.(*JwtClaims); ok && token.Valid {
-		// 检查token是否过期
-		if claims.ExpiresAt.Before(time.Now()) {
-			return nil, fmt.Errorf("token expired")
-		}
-		return claims, nil
-	}
+// 	if claims, ok := token.Claims.(*JwtClaims); ok && token.Valid {
+// 		// 检查token是否过期
+// 		if claims.ExpiresAt.Before(time.Now()) {
+// 			return nil, fmt.Errorf("token expired")
+// 		}
+// 		return claims, nil
+// 	}
 
-	return nil, fmt.Errorf("invalid token")
-}
+// 	return nil, fmt.Errorf("invalid token")
+// }
 
-// 验证JWT token是否有效
-func (l *WxLoginLogic) validateJWTToken(tokenString string) (bool, int64, string, error) {
-	claims, err := l.parseJWTToken(tokenString)
-	if err != nil {
-		return false, 0, "", err
-	}
+// // 验证JWT token是否有效
+// func (l *WxLoginLogic) validateJWTToken(tokenString string) (bool, int64, string, error) {
+// 	claims, err := l.parseJWTToken(tokenString)
+// 	if err != nil {
+// 		return false, 0, "", err
+// 	}
 	
-	return true, claims.UserId, claims.OpenId, nil
-}
+// 	return true, claims.UserId, claims.OpenId, nil
+// }

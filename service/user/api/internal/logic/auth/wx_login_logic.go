@@ -30,6 +30,9 @@ func (l *WxLoginLogic) WxLogin(req *types.WxLoginReq) (resp *types.WxLoginResp, 
 	r, err := l.svcCtx.Login.WxLogin(l.ctx, &loginer.WxLoginReq{
 		Code: req.Code,
 	})
+
+	logx.Infof("login api rsp: %+v", r)
+
 	if err != nil {
 		logx.Error(err)
 		return nil, err
