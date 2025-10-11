@@ -5,7 +5,29 @@ Etcd:
   - 127.0.0.1:2379
   Key: login.rpc
 
+Mysql:
+  Host: 127.0.0.1
+  Port: 3306
+  User: root
+  Password: root
+  DBName: demo_service_01
 
+UserRedis:
+  Host: 127.0.0.1:6379
+  Password:
+  DB: 1
+
+# 添加微信小程序配置
+WxConfig:
+  AppId: "your-wx-appid"
+  AppSecret: "your-wx-appsecret"
+
+# JWT配置
+JwtAuth:
+  AccessSecret: "your-jwt-secret"
+  AccessExpire: 86400
+
+# Log配置
 Log:
   # 服务名称
   ServiceName: wallet-api
